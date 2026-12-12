@@ -1,0 +1,62 @@
+{% extends 'index.html' %}
+{% block content %}
+
+<h2>Edit Menu Item</h2>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <label>Name</label>
+
+    <input type="text" name="name" value="{{ menu.name }}"
+           class="form-control mb-3" required>
+
+    <label>Price</label>
+
+    <input type="number" name="price" step="0.01"
+           value="{{ menu.price }}" class="form-control mb-3" required>
+
+    <label>Category</label>
+
+    <select name="category" class="form-control mb-3">
+
+        <option value="Starter" {% if menu.category == 'Starter' %}selected{% endif %}>Starter</option>
+
+        <option value="Main" {% if menu.category == 'Main' %}selected{% endif %}>Main</option>
+
+        <option value="Dessert" {% if menu.category == 'Dessert' %}selected{% endif %}>Dessert</option>
+
+        <option value="Beverage" {% if menu.category == 'Beverage' %}selected{% endif %}>Beverage</option>
+
+    </select>
+
+    <label>Available</label>
+
+    <input type="checkbox" name="available"
+           {% if menu.available %}checked{% endif %}>
+
+    <br><br>
+
+    <label>Restaurant</label>
+
+    <select name="restaurant" class="form-control mb-3">
+
+        {% for i in restaurant %}
+
+        <option value="{{ i.id }}"
+            {% if menu.restaurant.id == i.id %}selected{% endif %}>
+            {{ i.name }}
+        </option>
+
+        {% endfor %}
+
+    </select>
+
+    <button type="submit" class="btn btn-primary">
+        Update Menu
+    </button>
+
+</form>
+
+{% endblock %}
