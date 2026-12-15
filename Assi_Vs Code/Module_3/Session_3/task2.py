@@ -5,3 +5,4 @@ try:
     print("Total amount:", total)
 except ValueError:
     print("Error: Please enter numeric values!")
+    
